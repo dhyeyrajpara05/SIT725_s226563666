@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureCards – OWASP Top 10</title>
+  <!-- Materialize CSS and Google icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="blue-grey darken-4">
+    <div class="nav-wrapper container">
+      <a href="#" class="brand-logo"><i class="material-icons">security</i>SecureCards</a>
+      <ul class="right hide-on-small-only">
+        <li><a href="#cards">Risks</a></li>
+        <li><a class="modal-trigger" href="#tipModal">Share a tip</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Intro -->
+  <div class="section intro blue-grey lighten-5">
+    <div class="container center-align">
+      <h3>OWASP Top 10 Web Security Risks</h3>
+      <p class="flow-text">The ten most common risks in web applications, explained in plain language.
+        Click a card image to see how to fix it.</p>
+      <a class="btn-large waves-effect waves-light red darken-2 modal-trigger" href="#tipModal">
+        <i class="material-icons left">lightbulb_outline</i>Share a security tip</a>
+    </div>
+  </div>
+
+  <!-- Cards are added here by scripts.js after calling GET /api/risks -->
+  <div class="container" id="cards">
+    <div class="row" id="card-section"></div>
+  </div>
+
+  <!-- Modal with a form -->
+  <div id="tipModal" class="modal">
+    <div class="modal-content">
+      <h5>Share a security tip</h5>
+      <div class="row">
+        <div class="input-field col s12 m6">
+          <input id="name" type="text">
+          <label for="name">Your name</label>
+        </div>
+        <div class="input-field col s12 m6">
+          <select id="risk">
+            <option value="" disabled selected>Choose a risk</option>
+          </select>
+          <label>Related risk</label>
+        </div>
+        <div class="input-field col s12">
+          <textarea id="tip" class="materialize-textarea"></textarea>
+          <label for="tip">Your tip</label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a href="#!" class="modal-close waves-effect btn-flat">Cancel</a>
+      <a href="#!" id="formSubmit" class="waves-effect waves-light btn red darken-2">Submit</a>
+    </div>
+  </div>
+
+  <footer class="page-footer blue-grey darken-4">
+    <div class="container">SIT725 Task 3.2P · Dhyey Rajpara · Content based on the OWASP Top 10 (2021)</div>
+    <div class="footer-copyright"></div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="js/scripts.js"></script>
+</body>
+</html>

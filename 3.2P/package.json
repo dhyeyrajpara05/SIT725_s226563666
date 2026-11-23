@@ -1,0 +1,14 @@
+{
+  "name": "sit725-3.2p",
+  "version": "1.0.0",
+  "description": "SIT725 Task 3.2P - Express app with Materialize UI and a GET REST endpoint (OWASP Top 10 cards)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Dhyey Rajpara",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}
