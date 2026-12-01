@@ -1,0 +1,16 @@
+{
+  "name": "sit725-4.2p",
+  "version": "1.0.0",
+  "description": "SIT725 Task 4.2P - SecureCards with a MongoDB database (Mongoose), REST API and Materialize UI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js"
+  },
+  "author": "Dhyey Rajpara",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.3",
+    "mongoose": "^8.24.11"
+  }
+}
