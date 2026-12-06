@@ -1,0 +1,16 @@
+{
+  "name": "sit725-5.2c",
+  "version": "1.0.0",
+  "description": "SIT725 Task 5.2C - Books catalogue with MVC and MongoDB (Decimal128 AUD price)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js"
+  },
+  "author": "Dhyey Rajpara",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.3",
+    "mongoose": "^8.24.12"
+  }
+}

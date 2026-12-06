@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Books Catalogue</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; color: #222; }
+    h1 { font-size: 24px; }
+    button { background: #1f5f8b; color: #fff; border: none; padding: 10px 18px; font-size: 16px; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #174a6c; }
+    #book-list { list-style: none; padding: 0; margin-top: 20px; }
+    #book-list li { padding: 10px 14px; border: 1px solid #ccc; background: #f2f2f2; margin-bottom: 6px; border-radius: 4px; cursor: pointer; }
+    #book-list li:hover, #book-list li.active { background: #dce8f2; border-color: #1f5f8b; }
+    #details { display: none; margin-top: 20px; padding: 16px; border: 1px solid #999; background: #f7f7f7; border-radius: 4px; }
+    #details table { border-collapse: collapse; }
+    #details td { padding: 4px 10px 4px 0; vertical-align: top; }
+    #details td.label { font-weight: bold; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <h1>Books Catalogue developed by s226563666</h1>
+  <p>Click the button below to get all books from the server:</p>
+  <button id="getBooks">Get all books</button>
+
+  <ul id="book-list"></ul>
+
+  <div id="details">
+    <table>
+      <tr><td class="label">Title:</td><td id="d-title"></td></tr>
+      <tr><td class="label">Author:</td><td id="d-author"></td></tr>
+      <tr><td class="label">Year:</td><td id="d-year"></td></tr>
+      <tr><td class="label">Genre:</td><td id="d-genre"></td></tr>
+      <tr><td class="label">Summary:</td><td id="d-summary"></td></tr>
+      <tr><td class="label">Price (AUD):</td><td id="d-price"></td></tr>
+    </table>
+  </div>
+
+  <script>
+    const list = document.getElementById("book-list");
+    const details = document.getElementById("details");
+
+    // Shows the details of one book (only one at a time)
+    const showBook = (id, li) => {
+      fetch("/api/books/" + id)
+        .then((res) => res.json())
+        .then((response) => {
+          if (response.statusCode !== 200) return;
+          const book = response.data;
+          document.getElementById("d-title").textContent = book.title;
+          document.getElementById("d-author").textContent = book.author;
+          document.getElementById("d-year").textContent = book.year;
+          document.getElementById("d-genre").textContent = book.genre;
+          document.getElementById("d-summary").textContent = book.summary;
+          document.getElementById("d-price").textContent = book.price;
+          details.style.display = "block";
+          document.querySelectorAll("#book-list li").forEach((item) => item.classList.remove("active"));
+          li.classList.add("active");
+        });
+    };
+
+    // Button click: get all books and list title + price
+    document.getElementById("getBooks").addEventListener("click", () => {
+      fetch("/api/books")
+        .then((res) => res.json())
+        .then((response) => {
+          list.innerHTML = "";
+          details.style.display = "none";
+          response.data.forEach((book) => {
+            const li = document.createElement("li");
+            li.textContent = book.title + " " + book.price + " AUD";
+            li.addEventListener("click", () => showBook(book.id, li));
+            list.appendChild(li);
+          });
+        })
+        .catch(() => {
+          list.textContent = "Could not load books.";
+        });
+    });
+  </script>
+</body>
+</html>
