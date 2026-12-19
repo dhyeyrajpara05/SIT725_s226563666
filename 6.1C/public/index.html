@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Books Catalogue</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; color: #222; }
+    h1 { font-size: 24px; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 12px 14px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 8px; background: #fafafa; }
+    li .author { color: #666; }
+  </style>
+</head>
+<body>
+  <h1>Books Catalogue</h1>
+  <p>All books loaded from <code>GET /api/books</code>:</p>
+  <ul id="book-list"></ul>
+
+  <script>
+    // On page load, get the books from the server and show title and author
+    fetch("/api/books")
+      .then((res) => res.json())
+      .then((response) => {
+        const list = document.getElementById("book-list");
+        response.data.forEach((book) => {
+          const li = document.createElement("li");
+          li.innerHTML = "<strong></strong> <span class='author'></span>";
+          li.querySelector("strong").textContent = book.title;
+          li.querySelector(".author").textContent = "by " + book.author;
+          list.appendChild(li);
+        });
+      })
+      .catch(() => {
+        document.getElementById("book-list").textContent = "Could not load books.";
+      });
+  </script>
+</body>
+</html>

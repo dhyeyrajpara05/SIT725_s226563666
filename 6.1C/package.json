@@ -1,0 +1,20 @@
+{
+  "name": "sit725-6.1c",
+  "version": "1.0.0",
+  "description": "SIT725 Task 6.1C - Books catalogue with Mocha and Chai tests",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "mocha \"test/**/*.test.js\""
+  },
+  "author": "Dhyey Rajpara",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.3"
+  },
+  "devDependencies": {
+    "chai": "^4.5.0",
+    "mocha": "^12.0.3",
+    "supertest": "^7.3.2"
+  }
+}
